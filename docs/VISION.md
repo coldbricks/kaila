@@ -1,6 +1,8 @@
 # Kaila — product vision
 
-**Kaila** (*Klystron-Aware Immersive Learning Apparatus*) is a production-grade training simulator for UHF television transmitter facilities.
+**Author:** David Lombardo ([coldbricks](https://github.com/coldbricks))
+
+**Kaila** is a production-grade training simulator for UHF television transmitter facilities.
 
 You walk into a recreation of the transmitter building, sit at the control console, and operate **both analog and digital transmitters** as a real engineer would. Modern GPUs deliver real-time spectacle: electron bunching inside tube cutaways, signal propagation over terrain, and multi-tower coverage.
 

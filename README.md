@@ -47,6 +47,7 @@
 | IPC | Schema-versioned control / telemetry bus (local) |
 | GPU role | Optional acceleration (PIC beam, coverage, spectacle kernels) |
 | Accuracy class | Training-plausible · **not** lab metrology · **not** on-air control |
+| Author | David Lombardo ([coldbricks](https://github.com/coldbricks)) |
 | Public status | Coming soon — this repository is the public technical surface |
 | License | MIT |
 
@@ -254,7 +255,7 @@ Star and watch [coldbricks/kaila](https://github.com/coldbricks/kaila) for relea
 
 ## 9. Legal
 
-Copyright © 2026 [coldbricks](https://github.com/coldbricks) and contributors.  
+Copyright © 2026 **David Lombardo** ([coldbricks](https://github.com/coldbricks)) and contributors.  
 License: [MIT](LICENSE).
 
 ---
@@ -265,5 +266,5 @@ License: [MIT](LICENSE).
 
 <p align="center">
   <strong>Kaila</strong> — The Flight Simulator for broadcast engineers.<br/>
-  <sub>Coming soon.</sub>
+  <sub>Created by David Lombardo · Coming soon.</sub>
 </p>
