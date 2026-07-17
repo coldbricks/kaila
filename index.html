@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAILA — Coming Soon</title>
+  <meta name="description" content="Kaila — Klystron-Aware Immersive Learning Apparatus. The Flight Simulator for broadcast engineers. UHF TV transmitter training. Coming soon." />
+  <meta property="og:title" content="KAILA — Coming Soon" />
+  <meta property="og:description" content="Klystron-Aware Immersive Learning Apparatus. Walk into the transmitter plant. Own the beam." />
+  <meta property="og:image" content="assets/banner.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="icon" href="assets/icon.jpg" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121821;
+      --rack: #1a2230;
+      --border: #3d4f6a;
+      --text: #d8e2f0;
+      --dim: #8b9bb3;
+      --muted: #5c6b82;
+      --amber: #f0a030;
+      --hot: #ff6a20;
+      --cyan: #3ec8e8;
+      --green: #3ecf8e;
+      --fault: #e03a3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { color: var(--amber); }
+
+    .noise {
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: 0; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 3rem 0 2rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--amber); color: var(--amber);
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      font-weight: 700; margin-bottom: 1.5rem;
+      box-shadow: 0 0 24px rgba(240, 160, 48, 0.18);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    .badge::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--amber); box-shadow: 0 0 10px var(--amber);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(240, 160, 48, 0.15); }
+      50% { box-shadow: 0 0 36px rgba(240, 160, 48, 0.35); }
+    }
+    .logo {
+      width: 88px; height: 88px; border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      letter-spacing: 0.28em; font-weight: 800;
+      margin-left: 0.28em; /* optical center for letter-spacing */
+      background: linear-gradient(180deg, #fff 0%, var(--text) 40%, var(--amber) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      line-height: 1.05; margin-bottom: 0.75rem;
+    }
+    .backronym {
+      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+      color: var(--dim); max-width: 36rem; margin: 0 auto 1rem;
+      letter-spacing: 0.02em;
+    }
+    .backronym strong { color: var(--amber); font-weight: 700; }
+    .tagline {
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 600; color: var(--text); margin-bottom: 0.4rem;
+    }
+    .sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.98rem; }
+    .hero-gif {
+      width: min(720px, 100%); border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(62,200,232,0.08);
+      margin: 0.5rem 0 1.75rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.4rem; border-radius: 10px; font-weight: 700;
+      font-size: 0.95rem; border: 1px solid transparent; transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #f5b24a, var(--amber));
+      color: #0b0e14 !important;
+      box-shadow: 0 8px 28px rgba(240, 160, 48, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); color: #0b0e14 !important; }
+    .btn-ghost {
+      background: transparent; border-color: var(--border); color: var(--text) !important;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan) !important; }
+
+    /* SECTIONS */
+    section { margin: 3.5rem 0; }
+    h2 {
+      font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 1rem; font-weight: 800;
+    }
+    .panel {
+      background: linear-gradient(180deg, var(--panel), #0e131c);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.35rem 1.5rem;
+    }
+    .warn {
+      border-color: rgba(224, 58, 58, 0.45);
+      background: linear-gradient(180deg, #1a1012, #0e0b0c);
+      color: #f0c4c4; font-size: 0.92rem;
+    }
+    .warn strong { color: var(--fault); }
+
+    .grid-2 {
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .card img, .card video {
+      display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover;
+      background: #000;
+    }
+    .card .cap {
+      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--dim);
+      border-top: 1px solid rgba(61, 79, 106, 0.5);
+    }
+
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left; padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid rgba(61, 79, 106, 0.45);
+    }
+    th { color: var(--dim); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    td:first-child { color: var(--cyan); font-weight: 700; width: 2.5rem; }
+
+    .arch {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem; color: var(--dim); white-space: pre; overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .status-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green); margin-right: 0.4rem;
+    }
+    .status-soon {
+      background: var(--amber); box-shadow: 0 0 8px var(--amber);
+    }
+
+    footer {
+      margin-top: 4rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(61, 79, 106, 0.4);
+      text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">Coming soon</div>
+      <img class="logo" src="assets/icon.jpg" alt="Kaila icon" />
+      <h1>KAILA</h1>
+      <p class="backronym">
+        <strong>K</strong>lystron-<strong>A</strong>ware
+        <strong>I</strong>mmersive
+        <strong>L</strong>earning
+        <strong>A</strong>pparatus
+      </p>
+      <p class="tagline">The Flight Simulator for broadcast engineers.</p>
+      <p class="sub">Walk into the transmitter plant. Sit at the console. Own the beam.</p>
+      <img class="hero-gif" src="assets/hero_montage.gif" alt="Kaila spectacle montage" />
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/coldbricks/kaila">★ Star on GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/coldbricks/kaila#spectacle">See the spectacle</a>
+      </div>
+    </header>
+
+    <section>
+      <div class="panel warn">
+        <strong>TRAINING DIGITAL TWIN — NOT FOR ON-AIR.</strong>
+        Kaila is a training-plausible simulator. Not lab metrology. Not operational transmitter control.
+      </div>
+    </section>
+
+    <section id="name">
+      <h2>The name</h2>
+      <div class="panel">
+        <table>
+          <thead><tr><th></th><th>Word</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>K</td><td>Klystron-aware</td><td>Tube-world physics is first-class — cavities, bunching, filament discipline</td></tr>
+            <tr><td>A</td><td>Aware</td><td>The plant understands behavior; not a black-box RF slider</td></tr>
+            <tr><td>I</td><td>Immersive</td><td>Unreal presence — you are in the bay</td></tr>
+            <tr><td>L</td><td>Learning</td><td>Training twin. Scenarios. Knowledge that does not retire</td></tr>
+            <tr><td>A</td><td>Apparatus</td><td>Hardware-honest language: a plant you operate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="what">
+      <h2>What it is</h2>
+      <div class="panel">
+        <p style="margin-bottom:0.85rem">
+          A production-grade <strong>UHF television transmitter training simulator</strong>.
+          Analog + digital. Mountain tower farm. Real instruments. GPU spectacle that makes RF visible.
+        </p>
+        <p style="color:var(--dim);font-size:0.95rem">
+          Built for broadcast engineers, training programs, and anyone who always wanted a transmitter sim — not another flight deck.
+        </p>
+      </div>
+    </section>
+
+    <section id="spectacle">
+      <h2>Spectacle</h2>
+      <div class="grid-2">
+        <div class="card">
+          <img src="assets/beam_bunching.gif" alt="Electron bunching" />
+          <div class="cap">Electron bunching cutaway — GPU PIC</div>
+        </div>
+        <div class="card">
+          <img src="assets/particle_beam.gif" alt="Particle beam" />
+          <div class="cap">Particle beam spectacle</div>
+        </div>
+        <div class="card">
+          <img src="assets/coverage_fly.gif" alt="Coverage flyover" />
+          <div class="cap">Coverage over terrain</div>
+        </div>
+        <div class="card">
+          <img src="assets/tower_farm.gif" alt="Tower farm" />
+          <div class="cap">Mountain tower farm</div>
+        </div>
+        <div class="card">
+          <img src="assets/control_room.gif" alt="Control room" />
+          <div class="cap">Control room</div>
+        </div>
+        <div class="card">
+          <img src="assets/instruments.png" alt="Instruments" />
+          <div class="cap">Instruments — spectrum, MER, meters</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arch">
+      <h2>Architecture</h2>
+      <div class="panel">
+        <pre class="arch">┌─────────────────────────────────────┐
+│   Unreal Engine 5.8  —  Kaila UI    │
+│   building · console · HUD · world  │
+└─────────────────┬───────────────────┘
+                  │  telemetry / controls
+┌─────────────────▼───────────────────┐
+│   Python  —  physics authority      │
+│   RF chains · amps · instruments    │
+│   GPU PIC · coverage · scenarios    │
+└─────────────────────────────────────┘</pre>
+      </div>
+    </section>
+
+    <section id="status">
+      <h2>Status</h2>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Track</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td colspan="2"><span class="status-dot"></span>Python physics core — live (private)</td></tr>
+            <tr><td colspan="2"><span class="status-dot"></span>Unreal 5.8 client — live (private)</td></tr>
+            <tr><td colspan="2"><span class="status-dot status-soon"></span>Public source drop — coming soon</td></tr>
+            <tr><td colspan="2"><span class="status-dot status-soon"></span>First public demo build — not yet</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;color:var(--dim);font-size:0.9rem">
+          This site is the launch surface. Star the repo and watch releases for the door-open signal.
+        </p>
+        <div class="cta-row" style="margin-top:1.25rem;justify-content:flex-start">
+          <a class="btn btn-primary" href="https://github.com/coldbricks/kaila">★ Star coldbricks/kaila</a>
+          <a class="btn btn-ghost" href="https://github.com/coldbricks/kaila/blob/main/docs/VISION.md">Read the vision</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Kaila</strong> — Klystron-Aware Immersive Learning Apparatus</p>
+      <p style="margin-top:0.35rem">MIT · © 2026 coldbricks · Built for people who still care when the filament light comes up.</p>
+    </footer>
+  </div>
+</body>
+</html>
