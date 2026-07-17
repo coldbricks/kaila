@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/fig01_system_overview.gif" alt="Figure 1 — Kaila system spectacle overview" width="760" />
+  <img src="assets/fig11_helderberg_night.gif" alt="Figure 11 — Helderberg ridge at night, obstruction beacons" width="760" />
 </p>
 
 <p align="center">
@@ -98,6 +98,22 @@ Station parameters are training stubs derived from public filings. Operational u
 ---
 
 ## 4. Figures
+
+### Figure 11 — Helderberg night ridge (animated)
+
+<p align="center">
+  <img src="assets/fig11_helderberg_night.gif" alt="Fig 11 Helderberg night" width="760" />
+</p>
+
+<p align="center"><sub>Fig. 11 — Helderberg escarpment at night · staggered obstruction beacons · city glow on the horizon</sub></p>
+
+### Figure 12 — Tower farm beacons (animated)
+
+<p align="center">
+  <img src="assets/fig12_tower_beacons_night.gif" alt="Fig 12 night tower beacons" width="760" />
+</p>
+
+<p align="center"><sub>Fig. 12 — Night tower farm close-in · red L-864-class flash bloom · light shafts</sub></p>
 
 ### Figure 1 — System overview (animated)
 
