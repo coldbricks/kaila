@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KAILA — Coming Soon</title>
-  <meta name="description" content="Kaila — Klystron-Aware Immersive Learning Apparatus. The Flight Simulator for broadcast engineers. UHF TV transmitter training. Coming soon." />
-  <meta property="og:title" content="KAILA — Coming Soon" />
-  <meta property="og:description" content="Klystron-Aware Immersive Learning Apparatus. Walk into the transmitter plant. Own the beam." />
-  <meta property="og:image" content="assets/banner.jpg" />
+  <title>KAILA — Technical Brief</title>
+  <meta name="description" content="Kaila — The Flight Simulator for broadcast engineers. UHF TV transmitter training simulator. Technical brief. Coming soon." />
+  <meta property="og:title" content="KAILA — Technical Brief" />
+  <meta property="og:description" content="The Flight Simulator for broadcast engineers. Dual-mode UHF transmitter training simulator. Coming soon." />
+  <meta property="og:image" content="https://coldbricks.github.io/kaila/assets/banner.jpg" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b0e14" />
   <link rel="icon" href="assets/icon.jpg" />
@@ -15,16 +15,16 @@
     :root {
       --bg: #0b0e14;
       --panel: #121821;
-      --rack: #1a2230;
+      --line: #2a3548;
       --border: #3d4f6a;
       --text: #d8e2f0;
       --dim: #8b9bb3;
       --muted: #5c6b82;
       --amber: #f0a030;
-      --hot: #ff6a20;
       --cyan: #3ec8e8;
       --green: #3ecf8e;
       --fault: #e03a3a;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -33,285 +33,349 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      min-height: 100vh;
+      font-size: 15px;
     }
     a { color: var(--cyan); text-decoration: none; }
     a:hover { color: var(--amber); }
 
-    .noise {
-      pointer-events: none;
-      position: fixed; inset: 0; z-index: 0; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: #0a0d12;
+      position: sticky; top: 0; z-index: 20;
     }
-    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .topbar-inner {
+      max-width: 920px; margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+      align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 0.72rem;
+      letter-spacing: 0.04em; color: var(--dim);
+    }
+    .topbar strong { color: var(--amber); font-weight: 700; }
+    .pill {
+      border: 1px solid rgba(240,160,48,0.45); color: var(--amber);
+      padding: 0.15rem 0.55rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.65rem;
+    }
 
-    /* HERO */
-    .hero {
-      min-height: 92vh;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 3rem 0 2rem;
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    header.doc-head {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem; margin-bottom: 1.75rem;
     }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      border: 1px solid var(--amber); color: var(--amber);
-      padding: 0.35rem 0.9rem; border-radius: 999px;
-      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
-      font-weight: 700; margin-bottom: 1.5rem;
-      box-shadow: 0 0 24px rgba(240, 160, 48, 0.18);
-      animation: pulse 2.8s ease-in-out infinite;
-    }
-    .badge::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--amber); box-shadow: 0 0 10px var(--amber);
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 18px rgba(240, 160, 48, 0.15); }
-      50% { box-shadow: 0 0 36px rgba(240, 160, 48, 0.35); }
-    }
-    .logo {
-      width: 88px; height: 88px; border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-      margin-bottom: 1.25rem;
+    .doc-id {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+      margin-bottom: 0.75rem; letter-spacing: 0.04em;
     }
     h1 {
-      font-size: clamp(3rem, 10vw, 5.5rem);
-      letter-spacing: 0.28em; font-weight: 800;
-      margin-left: 0.28em; /* optical center for letter-spacing */
-      background: linear-gradient(180deg, #fff 0%, var(--text) 40%, var(--amber) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      line-height: 1.05; margin-bottom: 0.75rem;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      letter-spacing: 0.22em;
+      margin-left: 0.12em;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
     }
-    .backronym {
-      font-size: clamp(0.85rem, 2.2vw, 1.05rem);
-      color: var(--dim); max-width: 36rem; margin: 0 auto 1rem;
-      letter-spacing: 0.02em;
-    }
-    .backronym strong { color: var(--amber); font-weight: 700; }
     .tagline {
-      font-size: clamp(1.15rem, 3vw, 1.45rem);
-      font-weight: 600; color: var(--text); margin-bottom: 0.4rem;
+      font-size: 1.15rem; font-weight: 600; color: var(--text);
+      margin-bottom: 0.35rem;
     }
-    .sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.98rem; }
-    .hero-gif {
-      width: min(720px, 100%); border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(62,200,232,0.08);
-      margin: 0.5rem 0 1.75rem;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.85rem 1.4rem; border-radius: 10px; font-weight: 700;
-      font-size: 0.95rem; border: 1px solid transparent; transition: 0.15s ease;
-    }
-    .btn-primary {
-      background: linear-gradient(180deg, #f5b24a, var(--amber));
-      color: #0b0e14 !important;
-      box-shadow: 0 8px 28px rgba(240, 160, 48, 0.28);
-    }
-    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); color: #0b0e14 !important; }
-    .btn-ghost {
-      background: transparent; border-color: var(--border); color: var(--text) !important;
-    }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan) !important; }
+    .subtitle { color: var(--dim); font-size: 0.95rem; margin-bottom: 1rem; }
 
-    /* SECTIONS */
-    section { margin: 3.5rem 0; }
+    .hero-fig {
+      width: 100%; border: 1px solid var(--border);
+      border-radius: 4px; display: block; background: #000;
+      margin: 1rem 0 0.35rem;
+    }
+    .figcap {
+      font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;
+    }
+    .chip {
+      font-family: var(--mono); font-size: 0.7rem;
+      border: 1px solid var(--border); color: var(--dim);
+      padding: 0.25rem 0.55rem; border-radius: 3px;
+    }
+    .chip em { color: var(--cyan); font-style: normal; }
+
+    section { margin: 2.25rem 0; }
     h2 {
-      font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--amber); margin-bottom: 1rem; font-weight: 800;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.9rem;
+      font-weight: 700;
     }
-    .panel {
-      background: linear-gradient(180deg, var(--panel), #0e131c);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.35rem 1.5rem;
-    }
-    .warn {
-      border-color: rgba(224, 58, 58, 0.45);
-      background: linear-gradient(180deg, #1a1012, #0e0b0c);
-      color: #f0c4c4; font-size: 0.92rem;
-    }
-    .warn strong { color: var(--fault); }
+    p { margin-bottom: 0.85rem; color: var(--text); }
+    p.dim { color: var(--dim); }
 
-    .grid-2 {
-      display: grid; gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    .warn {
+      border-left: 3px solid var(--fault);
+      background: #140e10;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: #e8c8c8;
+      margin: 1rem 0 1.5rem;
     }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-    }
-    .card img, .card video {
-      display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover;
-      background: #000;
-    }
-    .card .cap {
-      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--dim);
-      border-top: 1px solid rgba(61, 79, 106, 0.5);
-    }
+    .warn strong { color: var(--fault); display: block; margin-bottom: 0.25rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; }
 
     table {
-      width: 100%; border-collapse: collapse; font-size: 0.92rem;
+      width: 100%; border-collapse: collapse; font-size: 0.9rem;
+      margin: 0.5rem 0 1rem;
     }
     th, td {
-      text-align: left; padding: 0.7rem 0.85rem;
-      border-bottom: 1px solid rgba(61, 79, 106, 0.45);
+      text-align: left; padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
     }
-    th { color: var(--dim); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    td:first-child { color: var(--cyan); font-weight: 700; width: 2.5rem; }
+    th {
+      color: var(--muted); font-weight: 600;
+      font-family: var(--mono); font-size: 0.68rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    td:first-child { color: var(--cyan); font-weight: 600; white-space: nowrap; }
+    td.mono { font-family: var(--mono); font-size: 0.8rem; color: var(--dim); }
 
-    .arch {
-      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-      font-size: 0.78rem; color: var(--dim); white-space: pre; overflow-x: auto;
-      line-height: 1.45;
+    pre.arch {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--dim); line-height: 1.45;
+      background: #0a0d12; border: 1px solid var(--line);
+      padding: 1rem; overflow-x: auto; border-radius: 3px;
     }
 
-    .status-dot {
-      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 8px var(--green); margin-right: 0.4rem;
+    .fig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
-    .status-soon {
-      background: var(--amber); box-shadow: 0 0 8px var(--amber);
+    @media (min-width: 720px) {
+      .fig-grid.two { grid-template-columns: 1fr 1fr; }
     }
+    figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      background: #000;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    figure img {
+      display: block; width: 100%;
+      aspect-ratio: 16/10; object-fit: cover;
+      background: #000;
+    }
+    figure figcaption {
+      font-family: var(--mono); font-size: 0.7rem;
+      color: var(--dim); padding: 0.55rem 0.7rem;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .btn {
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 700;
+      padding: 0.7rem 1rem; border-radius: 3px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--amber); color: #0b0e14 !important; border-color: var(--amber);
+    }
+    .btn-primary:hover { filter: brightness(1.05); color: #0b0e14 !important; }
+    .btn-ghost { color: var(--text) !important; background: transparent; }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan) !important; }
 
     footer {
-      margin-top: 4rem; padding-top: 1.5rem;
-      border-top: 1px solid rgba(61, 79, 106, 0.4);
-      text-align: center; color: var(--muted); font-size: 0.85rem;
+      margin-top: 3rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
     }
-    footer strong { color: var(--text); }
+    footer strong { color: var(--dim); }
   </style>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div><strong>KAILA</strong> · DOC-PUB-001 · REV A</div>
+      <div class="pill">Coming soon</div>
+      <div><a href="https://github.com/coldbricks/kaila">github.com/coldbricks/kaila</a></div>
+    </div>
+  </div>
+
   <div class="wrap">
-    <header class="hero">
-      <div class="badge">Coming soon</div>
-      <img class="logo" src="assets/icon.jpg" alt="Kaila icon" />
+    <header class="doc-head">
+      <div class="doc-id">PUBLIC TECHNICAL BRIEF · UHF TRANSMITTER TRAINING SIMULATOR</div>
       <h1>KAILA</h1>
-      <p class="backronym">
-        <strong>K</strong>lystron-<strong>A</strong>ware
-        <strong>I</strong>mmersive
-        <strong>L</strong>earning
-        <strong>A</strong>pparatus
-      </p>
       <p class="tagline">The Flight Simulator for broadcast engineers.</p>
-      <p class="sub">Walk into the transmitter plant. Sit at the console. Own the beam.</p>
-      <img class="hero-gif" src="assets/hero_montage.gif" alt="Kaila spectacle montage" />
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/coldbricks/kaila">★ Star on GitHub</a>
-        <a class="btn btn-ghost" href="https://github.com/coldbricks/kaila#spectacle">See the spectacle</a>
+      <p class="subtitle">Dual-mode UHF television transmitter plant · Python physics authority · Unreal Engine 5.8 client</p>
+      <img class="hero-fig" src="assets/fig01_system_overview.gif" alt="Figure 1 — system overview" />
+      <p class="figcap">Fig. 1 — System spectacle overview (animated). Beam · multipath · coverage · instruments · site.</p>
+      <div class="meta-row">
+        <span class="chip">client <em>UE 5.8</em></span>
+        <span class="chip">authority <em>Python</em></span>
+        <span class="chip">modes <em>analog + digital</em></span>
+        <span class="chip">class <em>training twin</em></span>
+        <span class="chip">license <em>MIT</em></span>
       </div>
     </header>
 
-    <section>
-      <div class="panel warn">
-        <strong>TRAINING DIGITAL TWIN — NOT FOR ON-AIR.</strong>
-        Kaila is a training-plausible simulator. Not lab metrology. Not operational transmitter control.
-      </div>
+    <div class="warn">
+      <strong>WARNING — TRAINING USE ONLY</strong>
+      Training-plausible digital twin. Not lab-certified metrology. Not on-air or remote transmitter control. Do not connect to operational plant systems.
+    </div>
+
+    <section id="general">
+      <h2>1. General data</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>System type</td><td>Dual-mode UHF TV transmitter plant training simulator</td></tr>
+          <tr><td>Product name</td><td>Kaila</td></tr>
+          <tr><td>Presentation</td><td>Unreal Engine 5.8</td></tr>
+          <tr><td>Physics authority</td><td>Python (local process)</td></tr>
+          <tr><td>Modes</td><td>Analog (NTSC/PAL-class) · Digital (8VSB / ATSC-class)</td></tr>
+          <tr><td>IPC</td><td>Schema-versioned local control / telemetry bus</td></tr>
+          <tr><td>GPU</td><td>Optional PIC / coverage / spectacle kernels</td></tr>
+          <tr><td>Accuracy class</td><td>Training-plausible</td></tr>
+          <tr><td>Public status</td><td>Coming soon</td></tr>
+        </tbody>
+      </table>
     </section>
 
-    <section id="name">
-      <h2>The name</h2>
-      <div class="panel">
-        <table>
-          <thead><tr><th></th><th>Word</th><th>Meaning</th></tr></thead>
-          <tbody>
-            <tr><td>K</td><td>Klystron-aware</td><td>Tube-world physics is first-class — cavities, bunching, filament discipline</td></tr>
-            <tr><td>A</td><td>Aware</td><td>The plant understands behavior; not a black-box RF slider</td></tr>
-            <tr><td>I</td><td>Immersive</td><td>Unreal presence — you are in the bay</td></tr>
-            <tr><td>L</td><td>Learning</td><td>Training twin. Scenarios. Knowledge that does not retire</td></tr>
-            <tr><td>A</td><td>Apparatus</td><td>Hardware-honest language: a plant you operate</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <section id="description">
+      <h2>2. System description</h2>
+      <p>
+        Kaila is an end-to-end training system for UHF television transmitter facilities.
+        The operator enters a facility representation, occupies the control position, and exercises plant procedures under a live physics model.
+      </p>
+      <p class="dim">
+        Presentation and authority are separated. Unreal renders world, console, and HUD.
+        Python owns RF chains, amplifier models, instruments math, scenarios, and optional GPU kernels.
+        RF math is not reimplemented in Blueprints.
+      </p>
+      <pre class="arch">Unreal (presentation)
+        │  controls / telemetry
+        ▼
+Python (physics authority)
+        ├── analog chain
+        ├── digital chain
+        ├── amplifier models
+        ├── instruments
+        └── GPU kernels [optional]</pre>
     </section>
 
-    <section id="what">
-      <h2>What it is</h2>
-      <div class="panel">
-        <p style="margin-bottom:0.85rem">
-          A production-grade <strong>UHF television transmitter training simulator</strong>.
-          Analog + digital. Mountain tower farm. Real instruments. GPU spectacle that makes RF visible.
-        </p>
-        <p style="color:var(--dim);font-size:0.95rem">
-          Built for broadcast engineers, training programs, and anyone who always wanted a transmitter sim — not another flight deck.
-        </p>
-      </div>
+    <section id="modes">
+      <h2>3. Operating modes</h2>
+      <table>
+        <thead><tr><th>Mode</th><th>Plant behavior (training model)</th></tr></thead>
+        <tbody>
+          <tr><td>Analog</td><td>Baseband → RF · tube-class amp discipline · filament / HV / drive procedure space</td></tr>
+          <tr><td>Digital</td><td>8VSB / ATSC-class chain · solid-state stubs · MER / constellation glass</td></tr>
+          <tr><td>Site set</td><td>Multi-tower mountain farm + supporting sites</td></tr>
+          <tr><td>Terrain</td><td>DEM-driven coverage and multipath visualization</td></tr>
+        </tbody>
+      </table>
     </section>
 
-    <section id="spectacle">
-      <h2>Spectacle</h2>
-      <div class="grid-2">
-        <div class="card">
-          <img src="assets/beam_bunching.gif" alt="Electron bunching" />
-          <div class="cap">Electron bunching cutaway — GPU PIC</div>
-        </div>
-        <div class="card">
-          <img src="assets/particle_beam.gif" alt="Particle beam" />
-          <div class="cap">Particle beam spectacle</div>
-        </div>
-        <div class="card">
-          <img src="assets/coverage_fly.gif" alt="Coverage flyover" />
-          <div class="cap">Coverage over terrain</div>
-        </div>
-        <div class="card">
-          <img src="assets/tower_farm.gif" alt="Tower farm" />
-          <div class="cap">Mountain tower farm</div>
-        </div>
-        <div class="card">
-          <img src="assets/control_room.gif" alt="Control room" />
-          <div class="cap">Control room</div>
-        </div>
-        <div class="card">
-          <img src="assets/instruments.png" alt="Instruments" />
-          <div class="cap">Instruments — spectrum, MER, meters</div>
-        </div>
+    <section id="figures">
+      <h2>4. Figures</h2>
+      <div class="fig-grid two">
+        <figure>
+          <img src="assets/fig05_bunching_live.gif" alt="Fig 5 live bunching" />
+          <figcaption>Fig. 5 — Live electron bunching (GPU PIC path)</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig06_particle_stream.gif" alt="Fig 6 particle stream" />
+          <figcaption>Fig. 6 — Particle-stream beam spectacle</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig07_coverage_map.gif" alt="Fig 7 coverage" />
+          <figcaption>Fig. 7 — Terrain coverage map</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig10_multipath.gif" alt="Fig 10 multipath" />
+          <figcaption>Fig. 10 — Multipath ray field</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig08_tower_site.gif" alt="Fig 8 tower" />
+          <figcaption>Fig. 8 — Mountain tower farm</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig09_control_room.gif" alt="Fig 9 control room" />
+          <figcaption>Fig. 9 — Control room / console</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig03_instruments.gif" alt="Fig 3 instruments" />
+          <figcaption>Fig. 3 — Instrument panel</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fig04_mission_control.gif" alt="Fig 4 mission control" />
+          <figcaption>Fig. 4 — Mission control dashboard</figcaption>
+        </figure>
       </div>
+      <p class="dim" style="margin-top:1rem;font-size:0.88rem">
+        Full figure set and source encodings: repository <code>assets/</code>. See also
+        <a href="https://github.com/coldbricks/kaila#4-figures">README §4</a>.
+      </p>
     </section>
 
-    <section id="arch">
-      <h2>Architecture</h2>
-      <div class="panel">
-        <pre class="arch">┌─────────────────────────────────────┐
-│   Unreal Engine 5.8  —  Kaila UI    │
-│   building · console · HUD · world  │
-└─────────────────┬───────────────────┘
-                  │  telemetry / controls
-┌─────────────────▼───────────────────┐
-│   Python  —  physics authority      │
-│   RF chains · amps · instruments    │
-│   GPU PIC · coverage · scenarios    │
-└─────────────────────────────────────┘</pre>
-      </div>
+    <section id="sequence">
+      <h2>5. Operator sequence (target build)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Action</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Boot plant</td><td>Authority + client telemetry</td></tr>
+          <tr><td>2</td><td>Startup procedure</td><td>Safe warm-up / chain enable</td></tr>
+          <tr><td>3</td><td>Drive / tune / load</td><td>Meter and spectrum response</td></tr>
+          <tr><td>4</td><td>VSWR / reflection</td><td>Fault recognition drills</td></tr>
+          <tr><td>5</td><td>Mode compare</td><td>Analog ↔ digital literacy</td></tr>
+          <tr><td>6</td><td>Scenario pack</td><td>Repeatable training runs</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="status">
-      <h2>Status</h2>
-      <div class="panel">
-        <table>
-          <thead><tr><th>Track</th><th>State</th></tr></thead>
-          <tbody>
-            <tr><td colspan="2"><span class="status-dot"></span>Python physics core — live (private)</td></tr>
-            <tr><td colspan="2"><span class="status-dot"></span>Unreal 5.8 client — live (private)</td></tr>
-            <tr><td colspan="2"><span class="status-dot status-soon"></span>Public source drop — coming soon</td></tr>
-            <tr><td colspan="2"><span class="status-dot status-soon"></span>First public demo build — not yet</td></tr>
-          </tbody>
-        </table>
-        <p style="margin-top:1rem;color:var(--dim);font-size:0.9rem">
-          This site is the launch surface. Star the repo and watch releases for the door-open signal.
-        </p>
-        <div class="cta-row" style="margin-top:1.25rem;justify-content:flex-start">
-          <a class="btn btn-primary" href="https://github.com/coldbricks/kaila">★ Star coldbricks/kaila</a>
-          <a class="btn btn-ghost" href="https://github.com/coldbricks/kaila/blob/main/docs/VISION.md">Read the vision</a>
-        </div>
+      <h2>6. Release status</h2>
+      <table>
+        <thead><tr><th>Track</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>Physics core</td><td>Implemented (private)</td></tr>
+          <tr><td>UE 5.8 client</td><td>Implemented (private)</td></tr>
+          <tr><td>GPU PIC / spectacle</td><td>Implemented (private; hardware-dependent)</td></tr>
+          <tr><td>Public source / demo</td><td>Not yet published</td></tr>
+          <tr><td>This surface</td><td>Public technical brief · coming soon</td></tr>
+        </tbody>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/coldbricks/kaila">Star repository</a>
+        <a class="btn btn-ghost" href="https://github.com/coldbricks/kaila#4-figures">Open figure set</a>
+        <a class="btn btn-ghost" href="docs/VISION.md">Vision note</a>
       </div>
     </section>
 
+    <section id="honesty">
+      <h2>7. Honesty bar</h2>
+      <table>
+        <thead><tr><th>Claim</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Training twin</td><td>Yes</td></tr>
+          <tr><td>Lab-certified metrology</td><td>No</td></tr>
+          <tr><td>On-air / remote plant control</td><td>No</td></tr>
+          <tr><td>Public-data station stubs</td><td>Yes — verify before operational use</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <footer>
-      <p><strong>Kaila</strong> — Klystron-Aware Immersive Learning Apparatus</p>
-      <p style="margin-top:0.35rem">MIT · © 2026 coldbricks · Built for people who still care when the filament light comes up.</p>
+      <p><strong>KAILA</strong> — The Flight Simulator for broadcast engineers.</p>
+      <p style="margin-top:0.35rem">DOC-PUB-001 · MIT · © 2026 coldbricks · Coming soon</p>
     </footer>
   </div>
 </body>

@@ -1,245 +1,253 @@
 <p align="center">
-  <img src="assets/hero_montage.gif" alt="Kaila spectacle montage — beam, coverage, tower farm" width="720" />
+  <img src="assets/fig01_system_overview.gif" alt="Figure 1 — Kaila system spectacle overview" width="760" />
 </p>
 
 <p align="center">
-  <img src="assets/icon.jpg" alt="Kaila mark" width="88" height="88" />
+  <img src="assets/icon.jpg" alt="Kaila" width="72" height="72" />
 </p>
 
 <h1 align="center">KAILA</h1>
 
 <p align="center">
-  <strong>K</strong>lystron-<strong>A</strong>ware <strong>I</strong>mmersive <strong>L</strong>earning <strong>A</strong>pparatus
+  <strong>The Flight Simulator for broadcast engineers.</strong>
 </p>
 
 <p align="center">
-  <strong>The Flight Simulator for broadcast engineers.</strong><br/>
-  <sub>Walk into the transmitter plant. Sit at the console. Own the beam.</sub>
+  <sub>UHF television transmitter training simulator · technical reference · public preview</sub>
 </p>
 
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/status-COMING%20SOON-f0a030?style=for-the-badge&labelColor=0b0e14" />
-  <img alt="Stack" src="https://img.shields.io/badge/stack-Python%20·%20Unreal%205.8%20·%20CUDA-3ec8e8?style=for-the-badge&labelColor=0b0e14" />
-  <img alt="Mode" src="https://img.shields.io/badge/modes-Analog%20%2B%20Digital-3ecf8e?style=for-the-badge&labelColor=0b0e14" />
+  <img alt="Client" src="https://img.shields.io/badge/client-Unreal%20Engine%205.8-3ec8e8?style=for-the-badge&labelColor=0b0e14" />
+  <img alt="Authority" src="https://img.shields.io/badge/physics-Python-3ecf8e?style=for-the-badge&labelColor=0b0e14" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-d8e2f0?style=for-the-badge&labelColor=0b0e14" /></a>
 </p>
 
 <p align="center">
-  <a href="https://coldbricks.github.io/kaila/"><b>★ Open the launch page →</b></a>
-  &nbsp;·&nbsp;
-  <a href="#the-name">The name</a>
-  &nbsp;·&nbsp;
-  <a href="#what-is-kaila">What is it</a>
-  &nbsp;·&nbsp;
-  <a href="#spectacle">Spectacle</a>
-  &nbsp;·&nbsp;
-  <a href="#status">Status</a>
-  &nbsp;·&nbsp;
-  <a href="#star-for-launch">Star for launch</a>
+  <a href="https://coldbricks.github.io/kaila/">Technical brief (HTML)</a>
+  ·
+  <a href="docs/VISION.md">Vision</a>
+  ·
+  <a href="docs/BRAND.md">Brand notes</a>
+  ·
+  <a href="#figures">Figures</a>
 </p>
 
 ---
 
-> **TRAINING DIGITAL TWIN — NOT FOR ON-AIR.**  
-> Kaila is a training-plausible simulator. It is **not** lab metrology and **not** operational transmitter control.
+## 1. General data
+
+| Item | Value |
+|:-----|:------|
+| System type | Dual-mode UHF TV transmitter plant training simulator |
+| Product name | Kaila |
+| Presentation client | Unreal Engine 5.8 |
+| Simulation authority | Python (local process) |
+| Modes | Analog (NTSC/PAL-class) · Digital (8VSB / ATSC-class) |
+| IPC | Schema-versioned control / telemetry bus (local) |
+| GPU role | Optional acceleration (PIC beam, coverage, spectacle kernels) |
+| Accuracy class | Training-plausible · **not** lab metrology · **not** on-air control |
+| Public status | Coming soon — this repository is the public technical surface |
+| License | MIT |
+
+> **WARNING.** Training digital twin only. Do not connect to operational transmitter plant control. Do not treat meters, coverage, or station stubs as certified measurements.
 
 ---
 
-## The name
+## 2. System description
 
-**KAILA** is not a random cool string. It is a machine you can say out loud:
+Kaila is an end-to-end training system for UHF television transmitter facilities. The operator enters a facility representation, occupies the control position, and exercises plant procedures under a live physics model.
 
-| | | |
-|:---:|:---|:---|
-| **K** | **Klystron-aware** | Tube-world physics is first-class — cavities, bunching, filament discipline |
-| **A** | **Aware** | The plant *understands* behavior; it is not a black-box RF slider |
-| **I** | **Immersive** | Unreal presence — you are in the bay |
-| **L** | **Learning** | Training twin. Scenarios. Knowledge that does not retire |
-| **A** | **Apparatus** | Hardware-honest language: a plant you operate |
+The system is split for correctness:
 
-> **Klystron-Aware Immersive Learning Apparatus**
+| Layer | Responsibility |
+|:------|:---------------|
+| Unreal Engine 5.8 | World, console, HUD, instruments presentation, operator presence |
+| Python | RF chains, amplifier models, instruments math, scenarios, GPU kernels |
+| Control bus | Controls downstream · telemetry upstream · versioned schema |
+| Data | Station / site YAML stubs · DEM terrain · training scenarios |
 
-*(Other backronyms live in [docs/BRAND.md](docs/BRAND.md) if you want the alternate flavors.)*
+RF math is not reimplemented in Blueprints. The presentation client consumes authority state.
 
----
-
-## What is Kaila
-
-**Kaila** is a production-grade **UHF television transmitter training simulator**.
-
-You enter a photoreal (or greybox-first) recreation of a mountain-top transmitter facility. You sit at the control console. You bring up **analog** and **digital** plants the way a real engineer would — filament warm-up, cavity tune, VSWR discipline, MER / constellation, coverage over real terrain.
-
-Built for people who care how the air gets made:
-
-- Broadcast engineers learning (or re-learning) the plant  
-- Schools teaching the analog → digital transition  
-- Operators preserving institutional knowledge before it walks out the door  
-- Anyone who always wanted a *transmitter* sim, not another flight deck  
-
-Think **Microsoft Flight Simulator energy**, aimed at **UHF TV transmitters**.
-
----
-
-## Dual-mode plant
-
-| World | What you operate |
-|:------|:-----------------|
-| **Analog** | NTSC / PAL-class chains, klystron / IOT-style amp models, filament → HV → RF discipline |
-| **Digital** | 8VSB / ATSC-class chains, constellation & MER instruments, solid-state PA stubs |
-| **Sites** | Multi-tower mountain farm + supporting sites (training-parameterized from public filings) |
-| **Terrain** | Capital-district-scale coverage and multipath spectacle over DEM-driven ridgelines |
-
-Station parameters are **training-plausible** stubs derived from **public** data. Always verify operational numbers from primary sources.
-
----
-
-## Architecture (the honest split)
-
-```text
-┌─────────────────────────────────────┐
-│   Unreal Engine 5.8  —  Kaila UI    │
-│   building · console · HUD · world  │
-└─────────────────┬───────────────────┘
-                  │  telemetry / controls
-┌─────────────────▼───────────────────┐
-│   Python  —  physics authority      │
-│   RF chains · amps · instruments    │
-│   GPU PIC · coverage · scenarios    │
-└─────────────────────────────────────┘
+```
+Unreal (presentation)
+        │  controls / telemetry
+        ▼
+Python (physics authority)
+        │
+        ├── analog chain
+        ├── digital chain
+        ├── amplifier models (tube-class / solid-state stubs)
+        ├── instruments (meters, spectrum, constellation)
+        └── GPU kernels (PIC, coverage, spectacle) [optional]
 ```
 
-- **Python owns the physics.** No RF math in Blueprints.  
-- **Unreal owns presence.** You are *in* the plant.  
-- **Schema-versioned control bus.** Controls down, meters & spectrum up.  
-- **GPU optional, spectacular when present.** Particle-in-cell beam cutaways, terrain rays, mission-control dashboards.  
+---
+
+## 3. Operating modes
+
+| Mode | Plant behavior (training model) |
+|:-----|:--------------------------------|
+| Analog | Baseband → RF chain · tube-class amplifier discipline · filament / HV / drive procedure space |
+| Digital | 8VSB / ATSC-class chain · solid-state PA stubs · MER / constellation instrumentation |
+| Site set | Multi-tower mountain farm + supporting sites (public-data parameterization) |
+| Terrain | DEM-driven ridgeline coverage and multipath visualization |
+
+Station parameters are training stubs derived from public filings. Operational use requires verification against primary sources and facility documentation.
 
 ---
 
-## Spectacle
+## 4. Figures
+
+### Figure 1 — System overview (animated)
 
 <p align="center">
-  <img src="assets/beam_bunching.gif" alt="Live electron bunching cutaway" width="48%" />
-  <img src="assets/particle_beam.gif" alt="Particle beam spectacle" width="48%" />
-</p>
-<p align="center">
-  <sub>Electron bunching & particle beam — GPU PIC energy, animated</sub>
+  <img src="assets/fig01_system_overview.gif" alt="Fig 1 system overview" width="760" />
 </p>
 
-<p align="center">
-  <img src="assets/coverage_fly.gif" alt="Coverage flyover" width="72%" />
-</p>
-<p align="center">
-  <sub>Coverage over terrain — the airwaves, made visible</sub>
-</p>
+<p align="center"><sub>Fig. 1 — Plant spectacle chain: beam · multipath · coverage · instruments · site</sub></p>
+
+### Figure 2 — PIC beam cutaway (animated)
 
 <p align="center">
-  <img src="assets/tower_farm.gif" alt="Tower farm Ken Burns" width="48%" />
-  <img src="assets/control_room.gif" alt="Control room Ken Burns" width="48%" />
-</p>
-<p align="center">
-  <sub>Tower farm · control room — the site and the glass</sub>
+  <img src="assets/fig02_pic_compare.gif" alt="Fig 2 PIC beam cutaway" width="760" />
 </p>
 
-<p align="center">
-  <img src="assets/rays_multipath.png" alt="Multipath rays" width="48%" />
-  <img src="assets/instruments.png" alt="Instrument panel" width="48%" />
-</p>
-<p align="center">
-  <sub>Multipath rays · instruments — MER, spectrum, meters</sub>
-</p>
+<p align="center"><sub>Fig. 2 — Electron-beam PIC cutaway (live bunching path)</sub></p>
+
+### Figure 3 — Instrument panel (animated)
 
 <p align="center">
-  <img src="assets/mission_control.png" alt="Mission control dashboard" width="72%" />
-</p>
-<p align="center">
-  <sub>Mission-control dashboard — the big picture</sub>
+  <img src="assets/fig03_instruments.gif" alt="Fig 3 instruments" width="720" />
 </p>
 
-Still frames and loop sources also live under [`assets/`](assets/) (PNG + MP4).
+<p align="center"><sub>Fig. 3 — Operator instruments: spectrum, meters, digital quality glass</sub></p>
+
+### Figure 4 — Mission control (animated)
+
+<p align="center">
+  <img src="assets/fig04_mission_control.gif" alt="Fig 4 mission control" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 4 — Aggregate plant / coverage dashboard</sub></p>
+
+### Figure 5 — Live bunching (animated)
+
+<p align="center">
+  <img src="assets/fig05_bunching_live.gif" alt="Fig 5 bunching" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 5 — Live electron bunching cutaway (GPU PIC path)</sub></p>
+
+### Figure 6 — Particle stream (animated)
+
+<p align="center">
+  <img src="assets/fig06_particle_stream.gif" alt="Fig 6 particle stream" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 6 — Particle-stream beam spectacle</sub></p>
+
+### Figure 7 — Coverage map (animated)
+
+<p align="center">
+  <img src="assets/fig07_coverage_map.gif" alt="Fig 7 coverage" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 7 — Terrain coverage visualization</sub></p>
+
+### Figure 8 — Tower site (animated)
+
+<p align="center">
+  <img src="assets/fig08_tower_site.gif" alt="Fig 8 tower site" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 8 — Mountain tower farm site presentation</sub></p>
+
+### Figure 9 — Control room (animated)
+
+<p align="center">
+  <img src="assets/fig09_control_room.gif" alt="Fig 9 control room" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 9 — Control room / console environment</sub></p>
+
+### Figure 10 — Multipath field (animated)
+
+<p align="center">
+  <img src="assets/fig10_multipath.gif" alt="Fig 10 multipath" width="720" />
+</p>
+
+<p align="center"><sub>Fig. 10 — Multipath ray field over terrain</sub></p>
+
+Source stills and alternate encodings: [`assets/`](assets/).
 
 ---
 
-## What you will do (launch day)
+## 5. Operator sequence (target public build)
 
-1. **Boot the plant** — warm the tube world, or bring up the solid-state digital chain  
-2. **Tune for real consequences** — cavities, drive, reflection, efficiency  
-3. **Read the glass** — spectrum, power meters, VSWR, MER, constellation  
-4. **Walk scenarios** — safe startup, ice loading / VSWR, arc recovery, multi-tower balance  
-5. **See the beam** — cutaways and coverage that make RF *visible*  
+| Step | Action | Expected training outcome |
+|:----:|:-------|:--------------------------|
+| 1 | Boot plant (analog or digital path) | Stable authority process + client telemetry |
+| 2 | Apply startup procedure | Safe warm-up / chain enable discipline |
+| 3 | Adjust drive / tune / load parameters | Meter and spectrum response |
+| 4 | Observe VSWR / reflection behavior | Fault recognition under load scenarios |
+| 5 | Switch or compare modes | Analog ↔ digital plant literacy |
+| 6 | Run scenario pack | Repeatable drills (startup, ice/VSWR, arc recovery, multi-tower balance) |
 
-Training scenarios ship as data. The plant is the teacher.
+Scenario definitions ship as data files in the private tree; public packaging is pending.
 
 ---
 
-## Status
+## 6. Architecture constraints
+
+| Constraint | Rule |
+|:-----------|:-----|
+| Authority | Python owns plant state |
+| Presentation | Unreal renders; does not invent RF math |
+| Schema | Versioned controls and telemetry |
+| Hardware link | Local training only — no on-air plant interface |
+| Accuracy language | Training-plausible; not certified |
+
+---
+
+## 7. Release status
 
 | Track | State |
 |:------|:------|
-| Python physics core | **Live in private** — chains, instruments, GPU PIC, scenarios |
-| Unreal client (UE 5.8) | **Live in private** — greybox bay → photoreal site pipeline |
-| Public source drop | **Coming soon** — this repo is the launch surface |
-| Docs & training packs | **In progress** |
-| First public demo build | **Not yet** — star below to get notified when it drops |
+| Physics core | Implemented (private) |
+| UE 5.8 client | Implemented (private) |
+| GPU PIC / spectacle path | Implemented (private; hardware-dependent) |
+| This public repository | Coming-soon surface (manual, figures, brand) |
+| Public source / demo build | Not yet published |
 
-This public repository is the **coming-soon surface** for Kaila: brand, vision, spectacle loops, and launch signals. The full sim codebase is not published here yet.
-
----
-
-## Star for launch
-
-If this should exist in the world:
-
-**→ [Star this repo](https://github.com/coldbricks/kaila)**  
-**→ Watch releases** when the first public build ships  
-
-No mailing list. No dark patterns. Just a star and a watch if you want the signal when the doors open.
-
-<p align="center">
-  <a href="https://coldbricks.github.io/kaila/"><img alt="Launch page" src="https://img.shields.io/badge/OPEN-launch%20page-f0a030?style=for-the-badge&labelColor=0b0e14" /></a>
-  <a href="https://github.com/coldbricks/kaila/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/coldbricks/kaila?style=for-the-badge&labelColor=0b0e14&color=3ec8e8" /></a>
-</p>
+Star and watch [coldbricks/kaila](https://github.com/coldbricks/kaila) for release signals.
 
 ---
 
-## Stack (public facts)
+## 8. Honesty bar
 
-| Layer | Tech |
-|:------|:-----|
-| Presentation | Unreal Engine 5.8 |
-| Physics authority | Python |
-| GPU spectacle | CUDA-class PIC / coverage kernels (when hardware allows) |
-| Control bus | Schema-versioned JSON over local IPC |
-| Data | YAML stations / sites · DEM terrain · training scenarios |
-| License (this surface) | MIT |
-
----
-
-## Honesty bar
-
-| Claim | Reality |
-|:------|:--------|
-| Training twin | **Yes** — built to teach plant behavior |
-| Lab-certified metrology | **No** |
-| On-air / remote transmitter control | **No — never the point** |
-| Station numbers | **Public-data stubs for training** — verify before any operational use |
-| “Works on my mountain” | Your facility differs. Treat Kaila as a trainer, not a twin of your exact rack |
+| Claim | Status |
+|:------|:------:|
+| Training twin | Yes |
+| Lab-certified metrology | No |
+| On-air / remote transmitter control | No |
+| Public-data station stubs | Yes (verify before operational use) |
+| Facility-exact twin of a specific rack | No |
 
 ---
 
-## Legal
+## 9. Legal
 
-Copyright © 2026 [coldbricks](https://github.com/coldbricks) and Kaila contributors.  
-Released under the [MIT License](LICENSE).
-
-Product name **Kaila** — *Klystron-Aware Immersive Learning Apparatus*.
+Copyright © 2026 [coldbricks](https://github.com/coldbricks) and contributors.  
+License: [MIT](LICENSE).
 
 ---
 
 <p align="center">
-  <img src="assets/banner.jpg" alt="Kaila atmospheric banner" width="100%" />
+  <img src="assets/banner.jpg" alt="Kaila" width="100%" />
 </p>
 
 <p align="center">
-  <sub>Built for people who still care when the filament light comes up.</sub><br/>
-  <strong>Kaila — coming soon.</strong>
+  <strong>Kaila</strong> — The Flight Simulator for broadcast engineers.<br/>
+  <sub>Coming soon.</sub>
 </p>
